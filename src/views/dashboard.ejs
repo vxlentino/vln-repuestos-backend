@@ -1,0 +1,105 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<div class="dashboard-header">
+    <h2>Panel de Productos</h2>
+    <a href="/alta" class="btn btn-primary">+ Agregar Producto</a>
+</div>
+
+<section class="category-section">
+    <h3>🔧 Repuestos (<%= repuestos.length %>)</h3>
+    <% if (repuestos.length === 0) { %>
+        <p class="empty-msg">No hay repuestos cargados todavía.</p>
+    <% } else { %>
+        <div class="products-grid">
+            <% repuestos.forEach(p => { %>
+                <article class="product-card <%= p.activo ? '' : 'inactive-card' %>">
+                    <img src="<%= p.imagen %>" alt="<%= p.nombre %>">
+                    <div class="product-info">
+                        <span class="badge <%= p.activo ? 'badge-active' : 'badge-inactive' %>">
+                            <%= p.activo ? 'Activo' : 'Inactivo' %>
+                        </span>
+                        <h4><%= p.nombre %></h4>
+                        <p class="price">$<%= Number(p.precio).toLocaleString('es-AR') %></p>
+                        <small>ID: <%= p.id %></small>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/editar/<%= p.id %>" class="btn btn-secondary">Editar</a>
+                        <% if (p.activo) { %>
+                            <button class="btn btn-danger btn-toggle-status"
+                                data-id="<%= p.id %>"
+                                data-nombre="<%= p.nombre %>"
+                                data-action="desactivar">
+                                Eliminar
+                            </button>
+                        <% } else { %>
+                            <button class="btn btn-success btn-toggle-status"
+                                data-id="<%= p.id %>"
+                                data-nombre="<%= p.nombre %>"
+                                data-action="activar">
+                                Activar
+                            </button>
+                        <% } %>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    <% } %>
+</section>
+
+<section class="category-section">
+    <h3>🚘 Accesorios (<%= accesorios.length %>)</h3>
+    <% if (accesorios.length === 0) { %>
+        <p class="empty-msg">No hay accesorios cargados todavía.</p>
+    <% } else { %>
+        <div class="products-grid">
+            <% accesorios.forEach(p => { %>
+                <article class="product-card <%= p.activo ? '' : 'inactive-card' %>">
+                    <img src="<%= p.imagen %>" alt="<%= p.nombre %>">
+                    <div class="product-info">
+                        <span class="badge <%= p.activo ? 'badge-active' : 'badge-inactive' %>">
+                            <%= p.activo ? 'Activo' : 'Inactivo' %>
+                        </span>
+                        <h4><%= p.nombre %></h4>
+                        <p class="price">$<%= Number(p.precio).toLocaleString('es-AR') %></p>
+                        <small>ID: <%= p.id %></small>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/editar/<%= p.id %>" class="btn btn-secondary">Editar</a>
+                        <% if (p.activo) { %>
+                            <button class="btn btn-danger btn-toggle-status"
+                                data-id="<%= p.id %>"
+                                data-nombre="<%= p.nombre %>"
+                                data-action="desactivar">
+                                Eliminar
+                            </button>
+                        <% } else { %>
+                            <button class="btn btn-success btn-toggle-status"
+                                data-id="<%= p.id %>"
+                                data-nombre="<%= p.nombre %>"
+                                data-action="activar">
+                                Activar
+                            </button>
+                        <% } %>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    <% } %>
+</section>
+
+<!-- Modal de confirmación para baja lógica / reactivación -->
+<div id="confirm-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3 id="modal-title">Confirmar acción</h3>
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+            <button id="modal-cancel" class="btn btn-secondary">Cancelar</button>
+            <button id="modal-confirm" class="btn btn-primary">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,19 @@
+<header class="navbar">
+    <div class="brand">
+        <span class="logo">⚙️</span>
+        <div>
+            <h1>VLNRepuestos</h1>
+            <small>Backoffice Admin · Alumno: Valentino Carrazana Falcone</small>
+        </div>
+    </div>
+    <nav class="nav-links">
+        <% if (typeof user !== 'undefined' && user) { %>
+            <a href="/dashboard" class="btn-nav">Dashboard</a>
+            <a href="/alta" class="btn-nav">Agregar Producto</a>
+            <a href="/logout" class="btn-nav btn-danger">Salir (<%= user.nombre %>)</a>
+        <% } else { %>
+            <a href="/login" class="btn-nav">Login</a>
+        <% } %>
+    </nav>
+</header>
+<main class="container">

@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="card login-card">
+    <h2>Acceso Administrador</h2>
+
+    <% if (error) { %>
+        <div class="alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="POST" class="form-stack">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="admin@vln.com" required>
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+        <button type="button" id="btn-acceso-rapido" class="btn btn-secondary">
+            ⚡ Acceso Rápido (Testing)
+        </button>
+    </form>
+</section>
+
+<script>
+    // Autocompleta las credenciales para facilitar las pruebas en la defensa
+    document.getElementById('btn-acceso-rapido').addEventListener('click', () => {
+        document.getElementById('email').value = 'admin@vln.com';
+        document.getElementById('password').value = 'admin123';
+    });
+</script>
+
+<%- include('partials/footer') %>

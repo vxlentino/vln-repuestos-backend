@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="card form-card">
+    <h2>Modificar Producto (ID #<%= producto.id %>)</h2>
+    <div id="form-error" class="alert-error hidden"></div>
+
+    <form id="editar-form" data-id="<%= producto.id %>" class="form-stack">
+        <label for="nombre">Nombre del producto</label>
+        <input type="text" id="nombre" name="nombre" value="<%= producto.nombre %>" required>
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+            <option value="repuestos" <%= producto.categoria === 'repuestos' ? 'selected' : '' %>>Repuestos</option>
+            <option value="accesorios" <%= producto.categoria === 'accesorios' ? 'selected' : '' %>>Accesorios</option>
+        </select>
+
+        <label for="precio">Precio ($)</label>
+        <input type="number" id="precio" name="precio" step="0.01" min="1" value="<%= producto.precio %>" required>
+
+        <label for="imagen">URL de la imagen</label>
+        <input type="url" id="imagen" name="imagen" value="<%= producto.imagen %>" required>
+
+        <div class="form-actions">
+            <a href="/dashboard" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+    </form>
+</section>
+
+<script src="/js/put.js"></script>
+
+<%- include('partials/footer') %>

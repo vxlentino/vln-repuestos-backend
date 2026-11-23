@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="card form-card">
+    <h2>Agregar Nuevo Producto</h2>
+    <div id="form-error" class="alert-error hidden"></div>
+
+    <form id="alta-form" class="form-stack">
+        <label for="nombre">Nombre del producto</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Pastillas de Freno Brembo" required>
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+            <option value="repuestos">Repuestos</option>
+            <option value="accesorios">Accesorios</option>
+        </select>
+
+        <label for="precio">Precio ($)</label>
+        <input type="number" id="precio" name="precio" step="0.01" min="1" placeholder="25000" required>
+
+        <label for="imagen">URL de la imagen</label>
+        <input type="url" id="imagen" name="imagen" placeholder="https://..." required>
+
+        <div class="form-actions">
+            <a href="/dashboard" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Agregar Producto</button>
+        </div>
+    </form>
+</section>
+
+<script src="/js/post.js"></script>
+
+<%- include('partials/footer') %>
